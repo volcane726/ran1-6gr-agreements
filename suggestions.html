@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建议与反馈 · Rel-20 Study of 6GR</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Times New Roman","Microsoft YaHei",serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4f46e5;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#1e1b4b,#312e81);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar .brand{font-weight:700;font-size:16px;white-space:nowrap}
+.topbar .brand a{color:#fff}
+.topbar .back{background:rgba(255,255,255,.12);color:#e0e7ff;padding:6px 12px;border-radius:6px;font-size:13px}
+.topbar .back:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.admin-area{margin-left:auto;position:relative}
+.admin-trigger{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#e0e7ff;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.admin-trigger:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.admin-trigger.on{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+.admin-trigger.on:hover{background:#dcfce7}
+.admin-trigger .dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;flex-shrink:0}
+.admin-trigger.on .dot{background:#22c55e}
+.admin-trigger .state{font-weight:500;opacity:.85}
+.admin-pop{position:absolute;right:0;top:calc(100% + 12px);width:300px;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(15,23,42,.18);z-index:60}
+.admin-pop h3{margin:0 0 4px;font-size:14px;color:#1e1b4b}
+.admin-pop .tip{font-size:12px;color:#64748b;margin:0 0 12px;line-height:1.5}
+.admin-pop .admin-form{display:flex;flex-direction:column;gap:9px}
+.admin-pop input[type=text],.admin-pop input[type=password]{width:100%;min-width:0;flex:none}
+.admin-pop .admin-form button,.admin-pop #adminView button{width:100%}
+.admin-pop .mgr-note{font-size:12px;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;padding:9px 11px;border-radius:8px;line-height:1.5}
+.content{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+.hero{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 6px;font-size:23px;color:#1e1b4b}
+.hero p{margin:0;color:#475569;font-size:14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 16px;text-align:center;min-width:92px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca}
+.stat .l{font-size:11px;color:#475569}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.panel h2{font-size:16px;color:#1e1b4b;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px}
+.panel h2 .hint{font-size:12px;font-weight:500;color:#64748b}
+textarea{width:100%;min-height:110px;resize:vertical;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:14px;line-height:1.6;color:#0f172a;background:#f8fafc}
+textarea:focus,input[type=text]:focus,input[type=password]:focus{outline:none;border-color:#6366f1;background:#fff;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.row label{font-size:13px;color:#334155;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+input[type=text],input[type=password]{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit;background:#f8fafc;color:#0f172a}
+input[type=text]{flex:1;min-width:180px}
+input[disabled]{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
+button{font-family:inherit;font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:#4f46e5;color:#fff}
+.btn-primary:hover:not(:disabled){background:#4338ca}
+.btn-ghost{background:#fff;border-color:#cbd5e1;color:#334155}
+.btn-ghost:hover:not(:disabled){background:#f1f5f9}
+.btn-danger{background:#fff;border-color:#fecaca;color:#b91c1c}
+.btn-danger:hover:not(:disabled){background:#fef2f2}
+.btn-ok{background:#fff;border-color:#bbf7d0;color:#15803d}
+.btn-ok:hover:not(:disabled){background:#f0fdf4}
+.actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{display:none;margin-top:10px;padding:9px 13px;border-radius:8px;font-size:13px}
+.msg.ok{display:block;background:#dcfce7;border:1px solid #bbf7d0;color:#15803d}
+.msg.err{display:block;background:#fee2e2;border:1px solid #fecaca;color:#b91c1c}
+.sug{border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px;padding:12px 15px;margin:10px 0;background:#fff}
+.sug.done{border-left-color:#16a34a;background:#fafffc}
+.sug .body{font-size:14px;color:#1f2937;white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
+.sug .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#64748b}
+.sug .no{font-weight:600;color:#94a3b8}
+.sug .who{font-weight:600;color:#334155}
+.badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;display:inline-block;white-space:nowrap}
+.bd-open{background:#fef3c7;color:#b45309}
+.bd-done{background:#dcfce7;color:#15803d}
+.sug .ops{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sug .ops button{padding:5px 12px;font-size:12px}
+.empty{color:#64748b;font-size:14px;padding:18px 0;text-align:center}
+.live{font-size:11px;color:#16a34a;display:flex;align-items:center;gap:6px;font-weight:500}
+.live i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+footer{color:#64748b;font-size:12px;text-align:center;padding:20px 0}
+@media(max-width:640px){.content{padding:16px 12px 40px}.panel{padding:16px}.topbar{gap:8px;padding:10px 12px}.topbar .brand{font-size:14px}.topbar .back{font-size:12px}.admin-pop{width:min(300px,calc(100vw - 24px))}}
+</style></head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html">📡 RAN1 · Rel-20 Study of 6GR</a></div>
+  <a class="back" href="index.html">← 返回主页</a>
+  <div class="admin-area">
+    <button class="admin-trigger" id="adminTrigger" aria-haspopup="true" aria-expanded="false">
+      <span class="dot"></span><span>管理员</span><span class="state" id="adminBadge">未登录</span>
+    </button>
+    <div class="admin-pop" id="adminPop" hidden>
+      <h3 id="adminPopTitle">管理员登录</h3>
+      <p class="tip" id="adminPopTip">登录后可以修改建议完成情况或删除建议。</p>
+      <div class="admin-form" id="loginView">
+        <input type="text" id="admUser" placeholder="管理员用户名" autocomplete="username">
+        <input type="password" id="admPwd" placeholder="登录密码" autocomplete="current-password">
+        <button class="btn-primary" id="admLogin">进入管理模式</button>
+      </div>
+      <div id="adminView" hidden>
+        <div class="mgr-note">已进入管理模式，可在下方建议记录中修改完成情况或删除建议。</div>
+        <button class="btn-ghost" id="admLogout" style="margin-top:10px">退出管理模式</button>
+      </div>
+      <div class="msg" id="adminMsg"></div>
+    </div>
+  </div>
+</div>
+<main class="content">
+
+<div class="hero">
+  <h1>建议与反馈</h1>
+  <p>对条目汇编、章节划分、页面导航或内容有任何想法，欢迎直接留言。可以佚名提交，也可以留下名字。所有建议会实时显示在下方，完成情况默认「未完成」，由管理员 huangcan 维护。</p>
+  <div class="stats">
+    <div class="stat"><div class="n" id="statTotal">—</div><div class="l">建议总数</div></div>
+    <div class="stat"><div class="n" id="statDone">—</div><div class="l">已完成</div></div>
+    <div class="stat"><div class="n" id="statOpen">—</div><div class="l">未完成</div></div>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>提交建议</h2>
+  <textarea id="content" maxlength="2000" placeholder="请输入建议内容，例如：某个章节的条目缺失、某处表格显示有误、希望增加某种浏览方式…"></textarea>
+  <div class="row">
+    <label><input type="checkbox" id="anon" checked> 佚名提交</label>
+    <input type="text" id="author" maxlength="40" placeholder="输入你的名字（取消佚名后填写）" disabled>
+  </div>
+  <div class="actions"><button class="btn-primary" id="submit">提交建议</button><span style="font-size:12px;color:#94a3b8">提交后会立即出现在下方记录中</span></div>
+  <div class="msg" id="submitMsg"></div>
+</section>
+
+<section class="panel">
+  <h2>建议记录 <span class="live"><i></i>实时更新</span> <span class="hint" id="listHint">按时间倒序 · 最多显示最近 200 条</span></h2>
+  <div id="list"><div class="empty">正在加载建议记录…</div></div>
+  <div class="msg" id="listMsg"></div>
+  <div class="msg" id="opsMsg"></div>
+</section>
+
+</main>
+<footer>Rel-20 Study of 6GR · 条目与图表汇编 · 建议与反馈</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+(function(){
+  'use strict';
+  var ADMIN_KEY = 'sixgr_admin_token';
+  var publicConfig = {
+    endpoint: 'https://ran1-6gr-agreements.app.workbuddy.host',
+    oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey: 'wbpk_ofDuxHDnJiwjPetkxpq7yj_c68Xps6DDklx1HObTg5jMYWI6enSRdZa'
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cloud = null, rows = [], isAdmin = false, loading = false;
+
+  function setMsg(el, text, ok){
+    el.className = 'msg' + (text ? (ok ? ' ok' : ' err') : '');
+    el.textContent = text || '';
+  }
+  function token(){ try { return sessionStorage.getItem(ADMIN_KEY) || ''; } catch(e){ return ''; } }
+  function setToken(v){ try { if(v) sessionStorage.setItem(ADMIN_KEY, v); else sessionStorage.removeItem(ADMIN_KEY); } catch(e){} }
+  function setPop(open){
+    $('adminPop').hidden = !open;
+    $('adminTrigger').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function scalar(v){
+    if (Array.isArray(v)) return v.length ? scalar(v[0]) : null;
+    if (v && typeof v === 'object'){
+      var keys = Object.keys(v);
+      return keys.length ? scalar(v[keys[0]]) : null;
+    }
+    return v;
+  }
+  function truthy(v){ var s = scalar(v); return s === true || s === 'true' || s === 1 || s === '1'; }
+  function friendly(err){
+    if (!err) return '操作失败，请稍后重试。';
+    if (err.code === '42501') return '没有权限执行此操作，请重新登录管理账号。';
+    if (err.code === '42P01') return '数据表尚未就绪，请联系管理员。';
+    if (err.kind === 'network' || err.kind === 'backend-unavailable') return '网络连接失败，请检查网络后重试。';
+    return err.message || '操作失败，请稍后重试。';
+  }
+  function fmt(ts){
+    try { return new Date(ts).toLocaleString('zh-CN', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+    catch(e){ return ''; }
+  }
+
+  function switchAdmin(on){
+    isAdmin = !!on;
+    $('loginView').hidden = isAdmin;
+    $('adminView').hidden = !isAdmin;
+    $('adminBadge').textContent = isAdmin ? '管理模式' : '未登录';
+    $('adminTrigger').classList.toggle('on', isAdmin);
+    $('adminPopTitle').textContent = isAdmin ? '管理模式' : '管理员登录';
+    $('adminPopTip').textContent = isAdmin
+      ? '可在下方建议记录中修改完成情况或删除建议。'
+      : '登录后可以修改建议完成情况或删除建议。';
+    render();
+  }
+
+  function render(){
+    var box = $('list');
+    box.textContent = '';
+    if (!rows.length){
+      var e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = '还没有建议，来提交第一条吧。';
+      box.appendChild(e);
+    }
+    rows.forEach(function(r){
+      var card = document.createElement('div');
+      card.className = 'sug' + (r.status === '已完成' ? ' done' : '');
+
+      var body = document.createElement('div');
+      body.className = 'body';
+      body.textContent = r.content;
+      card.appendChild(body);
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var no = document.createElement('span');
+      no.className = 'no';
+      no.textContent = '#' + r.id;
+      meta.appendChild(no);
+      var who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = '建议者：' + (r.author || '佚名');
+      meta.appendChild(who);
+      var badge = document.createElement('span');
+      badge.className = 'badge ' + (r.status === '已完成' ? 'bd-done' : 'bd-open');
+      badge.textContent = r.status || '未完成';
+      meta.appendChild(badge);
+      var time = document.createElement('span');
+      time.textContent = fmt(r.created_at);
+      meta.appendChild(time);
+      card.appendChild(meta);
+
+      if (isAdmin){
+        var ops = document.createElement('div');
+        ops.className = 'ops';
+        var toggle = document.createElement('button');
+        toggle.className = r.status === '已完成' ? 'btn-ghost' : 'btn-ok';
+        toggle.textContent = r.status === '已完成' ? '标记为未完成' : '标记为已完成';
+        toggle.onclick = function(){ setStatus(r); };
+        ops.appendChild(toggle);
+        var del = document.createElement('button');
+        del.className = 'btn-danger';
+        del.textContent = '删除';
+        del.onclick = function(){ removeSug(r); };
+        ops.appendChild(del);
+        card.appendChild(ops);
+      }
+      box.appendChild(card);
+    });
+    $('statTotal').textContent = rows.length;
+    var done = rows.filter(function(r){ return r.status === '已完成'; }).length;
+    $('statDone').textContent = done;
+    $('statOpen').textContent = rows.length - done;
+  }
+
+  async function loadList(){
+    if (loading || !cloud) return;
+    loading = true;
+    try {
+      var res = await cloud.database.from('suggestions')
+        .select('id,content,author,status,created_at')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (res.error){ setMsg($('listMsg'), '读取建议失败：' + friendly(res.error), false); }
+      else { rows = Array.isArray(res.data) ? res.data : []; setMsg($('listMsg'), '', true); render(); }
+    } catch(e){ setMsg($('listMsg'), '读取建议失败，请检查网络后重试。', false); }
+    loading = false;
+  }
+
+  async function submit(){
+    var content = ($('content').value || '').trim();
+    if (!content){ setMsg($('submitMsg'), '请先输入建议内容。', false); return; }
+    var anon = $('anon').checked;
+    var author = anon ? '佚名' : (($('author').value || '').trim() || '佚名');
+    var btn = $('submit');
+    btn.disabled = true; btn.textContent = '提交中…';
+    try {
+      var res = await cloud.database.from('suggestions').insert({ content: content, author: author });
+      if (res.error){ setMsg($('submitMsg'), '提交失败：' + friendly(res.error), false); }
+      else {
+        $('content').value = '';
+        setMsg($('submitMsg'), '提交成功，已显示在下方记录中。', true);
+        await loadList();
+      }
+    } catch(e){ setMsg($('submitMsg'), '提交失败，请检查网络后重试。', false); }
+    btn.disabled = false; btn.textContent = '提交建议';
+  }
+
+  async function login(){
+    var u = ($('admUser').value || '').trim();
+    var p = $('admPwd').value || '';
+    if (!u || !p){ setMsg($('adminMsg'), '请输入管理员用户名和密码。', false); return; }
+    var btn = $('admLogin');
+    btn.disabled = true; btn.textContent = '验证中…';
+    try {
+      var res = await cloud.database.rpc('admin_login', { p_username: u, p_password: p });
+      var t = scalar(res.data);
+      if (res.error || typeof t !== 'string' || !t){
+        setMsg($('adminMsg'), '用户名或密码错误，或暂时无法连接服务。', false);
+        switchAdmin(false);
+      } else {
+        setToken(t);
+        $('admPwd').value = '';
+        setMsg($('adminMsg'), '', true);
+        setMsg($('opsMsg'), '已进入管理模式，建议记录中已显示管理操作。', true);
+        switchAdmin(true);
+        setPop(false);
+        await loadList();
+      }
+    } catch(e){ setMsg($('adminMsg'), '登录失败，请检查网络后重试。', false); }
+    btn.disabled = false; btn.textContent = '进入管理模式';
+  }
+
+  async function logout(){
+    var t = token();
+    if (t){ try { await cloud.database.rpc('admin_logout', { p_token: t }); } catch(e){} }
+    setToken('');
+    switchAdmin(false);
+    setPop(false);
+    setMsg($('adminMsg'), '', true);
+    setMsg($('opsMsg'), '已退出管理模式。', true);
+  }
+
+  async function checkAdmin(){
+    var t = token();
+    if (!t){ switchAdmin(false); return; }
+    try {
+      var res = await cloud.database.rpc('admin_check', { p_token: t });
+      var ok = !res.error && truthy(res.data);
+      if (!ok) setToken('');
+      switchAdmin(ok);
+    } catch(e){ switchAdmin(false); }
+  }
+
+  async function ensureAdmin(){
+    if (isAdmin && token()) return true;
+    setToken(''); switchAdmin(false);
+    setPop(true);
+    setMsg($('adminMsg'), '管理模式已失效，请重新输入密码登录。', false);
+    return false;
+  }
+
+  async function setStatus(r){
+    if (!(await ensureAdmin())) return;
+    var next = r.status === '已完成' ? '未完成' : '已完成';
+    try {
+      var res = await cloud.database.rpc('admin_set_status', { p_token: token(), p_id: r.id, p_status: next });
+      if (res.error || !truthy(res.data)){ setMsg($('opsMsg'), '状态更新失败：' + friendly(res.error), false); }
+      else { setMsg($('opsMsg'), '#' + r.id + ' 已更新为「' + next + '」。', true); await loadList(); }
+    } catch(e){ setMsg($('opsMsg'), '状态更新失败，请检查网络后重试。', false); }
+  }
+
+  async function removeSug(r){
+    if (!(await ensureAdmin())) return;
+    if (!window.confirm('确定删除建议 #' + r.id + ' 吗？此操作不可恢复。')) return;
+    try {
+      var res = await cloud.database.rpc('admin_delete_suggestion', { p_token: token(), p_id: r.id });
+      if (res.error || !truthy(res.data)){ setMsg($('opsMsg'), '删除失败：' + friendly(res.error), false); }
+      else { setMsg($('opsMsg'), '已删除建议 #' + r.id + '。', true); await loadList(); }
+    } catch(e){ setMsg($('opsMsg'), '删除失败，请检查网络后重试。', false); }
+  }
+
+  function init(){
+    if (!window.WorkBuddyCloud || typeof window.WorkBuddyCloud.createWorkBuddyCloud !== 'function'){
+      setMsg($('listMsg'), '云端能力加载失败，请检查网络后刷新页面。', false);
+      setMsg($('submitMsg'), '云端能力未就绪，暂时无法提交建议。', false);
+      $('submit').disabled = true; $('admLogin').disabled = true; $('adminTrigger').disabled = true;
+      $('list').textContent = '';
+      var e = document.createElement('div'); e.className = 'empty'; e.textContent = '未能加载建议记录。';
+      $('list').appendChild(e);
+      return;
+    }
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: publicConfig.endpoint,
+      oauthRelayBaseUrl: publicConfig.oauthRelayBaseUrl,
+      publishableKey: publicConfig.publishableKey
+    });
+    $('anon').addEventListener('change', function(){
+      $('author').disabled = this.checked;
+      if (this.checked) $('author').value = '';
+    });
+    $('submit').addEventListener('click', submit);
+    $('admLogin').addEventListener('click', login);
+    $('admLogout').addEventListener('click', logout);
+    $('admPwd').addEventListener('keydown', function(e){ if (e.key === 'Enter') login(); });
+    $('adminTrigger').addEventListener('click', function(e){ e.stopPropagation(); setPop($('adminPop').hidden); });
+    $('adminPop').addEventListener('click', function(e){ e.stopPropagation(); });
+    document.addEventListener('click', function(){ if (!$('adminPop').hidden) setPop(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setPop(false); });
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadList(); });
+    checkAdmin();
+    loadList();
+    setInterval(function(){ if (!document.hidden) loadList(); }, 5000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body></html>

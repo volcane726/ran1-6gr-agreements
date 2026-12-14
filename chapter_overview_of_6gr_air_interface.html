@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview of 6GR air interface · 6GR</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Times New Roman","Microsoft YaHei",serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4f46e5;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#1e1b4b,#312e81);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar .brand{font-weight:700;font-size:16px;white-space:nowrap}
+.topbar .brand a{color:#fff}
+.topbar .brand small{opacity:.75;font-weight:400;margin-left:8px;font-size:12px}
+.navswitch{display:flex;gap:6px}
+.navswitch a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:6px 12px;border-radius:6px;font-size:13px}
+.navswitch a.active{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;width:260px}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.7}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:268px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:block;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{float:right;opacity:.6;font-size:11px;margin-top:2px}
+.sidebar .grp{margin-top:10px}
+.content{flex:1;padding:24px 32px 60px;min-width:0}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+.hero h1{margin:0 0 6px;font-size:24px;color:#1e1b4b}
+.hero p{margin:0;color:#475569}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.legend .badge{cursor:default}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:10px 16px;text-align:center}
+.stat .n{font-size:22px;font-weight:700;color:#4338ca}
+.stat .l{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:4px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:16px;margin-right:2px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:16px 0 6px}
+h4.sub4{font-size:13px;color:#475569;margin:12px 0 4px;font-style:italic}
+.ag{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.ag.bd-concl-wrap{border-left-color:#16a34a}
+.ag.bd-chair-wrap{border-left-color:#d97706}
+.ag .meta{margin-bottom:6px}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.bd-agree{background:#dbeafe;color:#1d4ed8}
+.bd-concl{background:#dcfce7;color:#15803d}
+.bd-chair{background:#fef3c7;color:#b45309}
+.bd-sub{background:#f1f5f9;color:#475569;font-weight:500;margin-left:6px}
+.ag .body{color:#1f2937;font-size:14px}
+.ag .body .ln{margin:2px 0}
+.ln .mk{display:inline-block;text-align:left;color:#475569}
+table.doctable .ln{margin:0}
+.tblwrap{overflow-x:auto;margin:12px 0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px}
+table.doctable{border-collapse:collapse;width:100%;font-size:13px}
+table.doctable th,table.doctable td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left;vertical-align:top}
+table.doctable th{background:#eef2ff;color:#312e81;font-weight:600}
+table.doctable tr:nth-child(even) td{background:#f8fafc}
+.imgwrap{margin:14px 0;text-align:center}
+.imgwrap img{max-width:100%;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);background:#fff}
+.imgwrap img:hover{box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+#noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0}
+.sec-block{margin-bottom:14px}
+.anchor-target{scroll-margin-top:70px}
+footer{color:#64748b;font-size:12px;text-align:center;padding:24px 0}
+@media(max-width:820px){.sidebar{display:none}.content{padding:16px}.topbar .brand small{display:none}.searchbox input{width:160px}.hero .contact{position:static;display:block;text-align:right;margin-bottom:8px;white-space:normal}}
+/*BULLETFIX*/
+.ag .body .ln,table.doctable .ln{text-indent:0 !important}
+.ln .mk{display:inline-block;width:auto !important;min-width:0;margin-right:.45em;vertical-align:baseline;text-align:left}
+.ag .body .ln{overflow-wrap:anywhere}
+/*HLFIX*/
+mark.hl{background:#fde047;color:inherit;padding:0 1px;border-radius:2px;font-weight:600}
+</style></head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html">📡 RAN1 · Rel-20 Study of 6GR</a><small>Chairman Notes · #122–#127</small></div>
+  <div class="navswitch"><a href="index.html">回RAN1首页</a></div>
+  <div class="searchbox">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="sbox" type="text" placeholder="搜索条目/表格关键词…">
+  </div>
+</div>
+<div class="layout">
+<aside class="sidebar"><h3>本章节涉及会议</h3><a href="#meet_122">RAN1 #122<span class="count">11</span></a><a href="#meet_122b">RAN1 #122b<span class="count">3</span></a><a href="#meet_123">RAN1 #123<span class="count">5</span></a><div class="grp"><h3>全部章节</h3><a href="chapter_overview_of_6gr_air_interface.html">Overview of 6GR air interface<span class="count">19</span></a><a href="chapter_evaluation_assumptions_for_6gr_air_interface.html">Evaluation assumptions for 6GR air interface<span class="count">43</span></a><a href="chapter_waveform_for_6gr_air_interface.html">Waveform for 6GR air interface<span class="count">54</span></a><a href="chapter_channel_coding_and_modulation_for_6gr_interface.html">Channel coding and modulation for 6GR interface<span class="count">66</span></a><a href="chapter_energy_efficiency.html">Energy efficiency<span class="count">51</span></a><a href="chapter_ai_ml_in_6gr_interface.html">AI/ML in 6GR interface<span class="count">4</span></a><a href="chapter_general_aspects_and_frameworks.html">General aspects and frameworks<span class="count">30</span></a><a href="chapter_initial_access_and_mobility.html">Initial access and mobility<span class="count">105</span></a><a href="chapter_mimo_operation.html">MIMO operation<span class="count">238</span></a><a href="chapter_csi_acquisition_and_report.html">CSI acquisition and report<span class="count">226</span></a><a href="chapter_downlink_control_channel_scheduling_and_harq_operation.html">Downlink control channel, scheduling and HARQ operation<span class="count">110</span></a><a href="chapter_other_physical_layer_signals_channels_and_procedure.html">Other physical layer signals, channels and procedure<span class="count">39</span></a><a href="chapter_multiple_carrier_operation.html">Multiple carrier operation<span class="count">26</span></a><a href="chapter_wus_and_operation.html">WUS and operation<span class="count">88</span></a><a href="chapter_ntn.html">NTN<span class="count">65</span></a><a href="chapter_isac.html">ISAC<span class="count">131</span></a></div></aside>
+<main class="content">
+
+<div class="hero"><h1>Overview of 6GR air interface</h1>
+<p>该章节在 <b>3</b> 次会议中共 <b>19</b> 条决策、0 个表格、0 张图片，按会议时间顺序呈现。</p>
+<div class="legend"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span><span class="badge" style="color:#00B0F0;background:#d9f3fd">Conclusion</span><span class="badge" style="background:#e2e8f0;color:#334155">Chairman Guidance</span><span class="badge" style="background:#808000;color:#0f172a">Working Assumption</span><span style="font-size:12px;color:#64748b;margin-left:6px">徽章高亮色/字体色与原文一致 · 表格与图片已按原文保留</span></div>
+<div class="stats"><div class="stat"><div class="n">19</div><div class="l">条目</div></div>
+<div class="stat"><div class="n">3</div><div class="l">涉及会议</div></div>
+<div class="stat"><div class="n">0</div><div class="l">表格</div></div>
+<div class="stat"><div class="n">0</div><div class="l">图片</div></div>
+<span id="statline" style="margin-left:14px;color:#475569;font-size:13px"></span></div>
+<div id="noresult">没有匹配的内容。</div>
+<div class="sec-block" id="meet_122"><h2 class="sec">RAN1 #122 <span class="cnt">11</span></h2><div class="ag item" style="border-left-color:#008c00" data-search="study a scalable 6gr design for diverse device types, considering aspects:
+what should be commonly applicable to all 6g device types
+ffs: add-on features dedicated to specific device types, if any "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln">Study a scalable 6GR design for diverse device types, considering aspects:</div><div class="ln" style="margin-left:36.0pt;text-indent:-18.0pt;"><span class="mk" style="width:18.0pt">-</span>What should be commonly applicable to all 6G device types</div><div class="ln" style="margin-left:36.0pt;text-indent:-18.0pt;"><span class="mk" style="width:18.0pt">-</span>FFS: add-on features dedicated to specific device types, if any</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="study the device types from physical layer perspective to be supported by 6gr, subject to further discussion and confirmation in ran "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study the device types from physical layer perspective to be supported by 6GR, subject to further discussion and confirmation in RAN</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="for the study of ran1 6gr design, consider the minimum spectrum allocation in which 6g can operate, subject to further discussion and confirmation in ran.
+note: ran4 involvement is necessary. "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>For the study of RAN1 6GR design, consider the minimum spectrum allocation in which 6G can operate, subject to further discussion and confirmation in RAN.</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Note: RAN4 involvement is necessary.</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="on enhanced overall coverage, identify coverage target(s) considering diverse use cases and device types "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>On enhanced overall coverage, identify coverage target(s) considering diverse use cases and device types</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="identify the high-level aspects which impact on the 6gr sync signal structure and associated periodicity. "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Identify the high-level aspects which impact on the 6GR sync signal structure and associated periodicity.</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="identify the high-level aspects which impact on the nr-6gr mrss support
+including the lessons learned from lte-nr dss "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Identify the high-level aspects which impact on the NR-6GR MRSS support</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Including the lessons learned from LTE-NR DSS</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="study and identify the lessons learned from nr bwp framework "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study and identify the lessons learned from NR BWP framework</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="study and identify the lessons learned from nr spectrum utilization and aggregation framework
+dc is subject to ranp decision in june 2026
+note: mrss aspects are separate discussion "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study and identify the lessons learned from NR spectrum utilization and aggregation framework</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>DC is subject to RANP decision in June 2026</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Note: MRSS aspects are separate discussion</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="study the following smallest maximum supported rf and bb ue bw without spectrum aggregation for at least one low-tier device type supported by 6gr framework from physical layer perspective, subject to further discussion and confirmation in ran
+opt1: 3mhz
+opt2: 5mhz
+opt3: 10mhz
+opt4: 20mhz
+ffs: the ul bandwidth may be different to the dl bandwidth
+ffs: the bandwidth value may be different for different scs, duplex modes, and bands.
+ffs: whether rf and bb ue bw are same or different "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study the following smallest maximum supported RF and BB UE BW without spectrum aggregation for at least one low-tier device type supported by 6GR framework from physical layer perspective, subject to further discussion and confirmation in RAN</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Opt1: 3MHz</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Opt2: 5MHz</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Opt3: 10MHz</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Opt4: 20MHz</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>FFS: the UL bandwidth may be different to the DL bandwidth</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>FFS: the bandwidth value may be different for different SCS, duplex modes, and bands.</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>FFS: whether RF and BB UE BW are same or different</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="study and identify the lessons learned from nr duplex modes
+on 6gr duplexing study, ran1 considers at least following duplex types
+fd-fdd
+semi-static tdd
+gnb semi-static sbfd
+hd-fdd on ue side
+dynamic tdd
+study whether to consider following duplexing types
+gnb dynamic sbfd
+ue sbfd
+gnb fd
+note: other duplex modes are not precluded "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study and identify the lessons learned from NR duplex modes</div><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>On 6GR duplexing study, RAN1 considers at least following duplex types</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>FD-FDD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Semi-static TDD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>gNB semi-static SBFD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>HD-FDD on UE side</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Dynamic TDD</div><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Study whether to consider following duplexing types</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>gNB dynamic SBFD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>UE SBFD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>gNB FD</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">•</span>Note: Other duplex modes are not precluded</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="for harmonized 6gr design for tn and ntn, ran1 studies to identify the technical aspects affected by ntn characteristics, as well as lessons learned from nr/iot ntn "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>For harmonized 6GR design for TN and NTN, RAN1 studies to identify the technical aspects affected by NTN characteristics, as well as lessons learned from NR/IoT NTN</div></div></div></div><div class="sec-block" id="meet_122b"><h2 class="sec">RAN1 #122b <span class="cnt">3</span></h2><div class="ag item" style="border-left-color:#008c00" data-search="ran1 provides methodology and corresponding initial analysis of potentially achievable coverage to ran#110 to determine the coverage target(s) "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:14.2pt;text-indent:-14.2pt;"><span class="mk" style="width:14.2pt">◆</span>RAN1 provides methodology and corresponding initial analysis of potentially achievable coverage to RAN#110 to determine the coverage target(s)</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="high-level aspects to consider for the 6gr sync signal structure include, but not limited to
+sync raster design
+spectrum allocation
+smallest maximum supported rf and bb ue bw without spectrum aggregation
+mobile broadband service requirements as high priority
+energy efficiency for both bs and ue
+detection/tracking performance, latency, and complexity
+including initial cell search
+coverage target
+common design for diverse device types
+consideration of the supported deployment
+consideration on whether the single sync signal structure is sufficient
+note: aspects impacting on the periodicity is to be discussed under ai11.5 "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>High-level aspects to consider for the 6GR sync signal structure include, but not limited to</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Sync raster design</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Spectrum allocation</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>smallest maximum supported RF and BB UE BW without spectrum aggregation</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>mobile broadband service requirements as high priority</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Energy efficiency for both BS and UE</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Detection/tracking performance, latency, and complexity</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">■</span>Including initial cell search</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Coverage target</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Common design for diverse device types</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Consideration of the supported deployment</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Consideration on whether the single sync signal structure is sufficient</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Note: Aspects impacting on the periodicity is to be discussed under AI11.5</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="the aspects to consider for supporting ntn include, but not limited to
+initial access, including cell search and ssb periodicity
+coverage
+duplexing
+capacity
+signalling overhead
+gnss-less/resilient/based operation
+large/varying doppler and propagation delay
+beamforming / beam management / beam hopping
+note:
+high-level aspects to consider to enable lower capex/opex with respect to current networks include, but not limited to
+ue/nw implementation complexity
+ue/nw energy efficiency
+mrss
+spectrum efficiency "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>The aspects to consider for supporting NTN include, but not limited to</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Initial access, including cell search and SSB periodicity</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Coverage</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Duplexing</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Capacity</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Signalling overhead</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>GNSS-less/resilient/based operation</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Large/varying doppler and propagation delay</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Beamforming / beam management / beam hopping</div><div class="ln">Note:</div><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>High-level aspects to consider to enable lower CAPEX/OPEX with respect to current networks include, but not limited to</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>UE/NW implementation complexity</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>UE/NW energy efficiency</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>MRSS</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Spectrum efficiency</div></div></div></div><div class="sec-block" id="meet_123"><h2 class="sec">RAN1 #123 <span class="cnt">5</span></h2><div class="ag item" style="border-left-color:#008c00" data-search="if the minimum spectrum allocation is 3mhz with 15khz scs for 6gr,
+opt1: design of the common signals/channels (at least for ssb) for initial access by assuming bandwidth larger than 3mhz, which is applicable to any spectrum allocations with adjustment, if applicable
+opt2: a single design of the common signals/channels (at least for ssb) for initial access by assuming minimum spectrum allocation as target bandwidth 3mhz, which is applicable to any spectrum allocations "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln">If the minimum spectrum allocation is 3MHz with 15kHz SCS for 6GR,</div><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Opt1: Design of the common signals/channels (at least for SSB) for initial access by assuming bandwidth larger than 3MHz, which is applicable to any spectrum allocations with adjustment, if applicable</div><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>Opt2: A single design of the common signals/channels (at least for SSB) for initial access by assuming minimum spectrum allocation as target bandwidth 3MHz, which is applicable to any spectrum allocations</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="skeleton for tr 38.760-1 “study on 6g radio ran1 aspects” v0.0.3 in r1-2509569 is endorsed. "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln">Skeleton for TR 38.760-1 “Study on 6G Radio RAN1 aspects” v0.0.3 in R1-2509569 is endorsed.</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="for scalable 6gr design for diverse device types, ran1 can at least consider the following, targeting applicable to all 6g device types,
+basic initial access procedures from ran1 perspective
+other phy features after initial access procedure, e.g., other dl/ul control, scheduling/harq
+coverage features to meet the identified coverage target
+energy saving both at bs and ue sides
+mrss
+note: whether these features are supported, mandatory or optional is separate discussion "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>For scalable 6GR design for diverse device types, RAN1 can at least consider the following, targeting applicable to all 6G device types,</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Basic initial access procedures from RAN1 perspective</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Other PHY features after initial access procedure, e.g., Other DL/UL control, scheduling/HARQ</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Coverage features to meet the identified coverage target</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Energy saving both at BS and UE sides</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>MRSS</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Note: whether these features are supported, mandatory or optional is separate discussion</div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="for the ran1 study of “re-use of existing 5g mid-band (~3.5ghz) site grid for 6g deployments in at least around 7 ghz and targeting comparable coverage to 5g mid-band”,
+the link budget template candidates 1 and 2 are used to calculate the metric(s) as starting point to compare existing 5g mid-band and 6g deployments in at least around 7 ghz, with potential future update. 
+during initial access/random access
+coverage target is referring the bottleneck channel (i.e. rel-15 nr msg3) during initial access/random access for existing 5g mid-band
+ffs target value(s) of data rate for data channels relative to 5g mid-band
+following deployment scenarios are considered
+urban macro (both o2i and outdoor)
+sub-urban macro (both o2i and outdoor) 
+following carrier frequencies are considered to calculate the metric(s)
+[4 ghz] as the existing 5g mid-band
+7 ghz as 6g deployment
+template in r1-2509615 is to be used for collecting inputs on the values from companies.
+
+[post-123-r20-6gr-overall] – shinya (dcm)
+email discussion for collecting inputs on the values from companies for link budget template, jan 26th until 30th "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">◆</span>For the RAN1 study of “Re-use of existing 5G mid-band (~3.5GHz) site grid for 6G deployments in at least around 7 GHz and targeting comparable coverage to 5G mid-band”,</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">●</span>The link budget template candidates 1 and 2 are used to calculate the metric(s) as starting point to compare existing 5G mid-band and 6G deployments in at least around 7 GHz, with potential future update. </div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>During initial access/random access</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">■</span>Coverage target is referring the bottleneck channel (i.e. Rel-15 NR Msg3) during initial access/random access for existing 5G mid-band</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>FFS target value(s) of data rate for data channels relative to 5G mid-band</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">●</span>Following deployment scenarios are considered</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">■</span>Urban macro (both O2I and outdoor)</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">■</span>Sub-urban macro (both O2I and outdoor) </div><div class="ln" style="margin-left:44.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">●</span>Following carrier frequencies are considered to calculate the metric(s)</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">■</span>[4 GHz] as the existing 5G mid-band</div><div class="ln" style="margin-left:66.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">■</span>7 GHz as 6G deployment</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.1pt;"><span class="mk" style="width:22.1pt">●</span>Template in R1-2509615 is to be used for collecting inputs on the values from companies.
+</div><div class="ln"><span style="background-color:#00FF00">[Post-12</span><span style="background-color:#00FF00">3</span><span style="background-color:#00FF00">-R20-</span><span style="background-color:#00FF00">6</span><span style="background-color:#00FF00">G</span><span style="background-color:#00FF00">R-</span><span style="background-color:#00FF00">Overall</span><span style="background-color:#00FF00">] </span><span style="background-color:#00FF00">–</span><span style="background-color:#00FF00"> </span><span style="background-color:#00FF00">Shinya</span><span style="background-color:#00FF00"> (</span><span style="background-color:#00FF00">DCM</span><span style="background-color:#00FF00">)</span></div><div class="ln"><span style="background-color:#00FFFF">Email discussion </span><span style="background-color:#00FFFF">for </span><span style="background-color:#00FFFF">collecting </span><span style="background-color:#00FFFF">inputs</span><span style="background-color:#00FFFF"> </span><span style="background-color:#00FFFF">on the values </span><span style="background-color:#00FFFF">from companies</span><span style="background-color:#00FFFF"> for </span><span style="background-color:#00FFFF">link budget template</span><span style="background-color:#00FFFF">,</span><span style="background-color:#00FFFF"> </span><span style="background-color:#00FFFF">Jan</span><span style="background-color:#00FFFF"> </span><span style="background-color:#00FFFF">26th </span><span style="background-color:#00FFFF">until</span><span style="background-color:#00FFFF"> </span><span style="background-color:#00FFFF">30</span><span style="background-color:#00FFFF">th </span></div></div></div><div class="ag item" style="border-left-color:#008c00" data-search="for the smallest maximum supported rf and bb ue bw without spectrum aggregation for at least one low-tier device type supported by 6gr framework, from physical layer perspective, ran1 to consider at least
+overall device complexity
+overall system performance impact
+energy efficiency for both bs and ue
+aim at a single common signals/channels design in idle mode and initial access for diverse device types, as well as meeting mobile broadband service requirements as high priority "><div class="meta"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span></div><div class="body"><div class="ln" style="margin-left:22.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">◆</span>For the smallest maximum supported RF and BB UE BW without spectrum aggregation for at least one low-tier device type supported by 6GR framework, from physical layer perspective, RAN1 to consider at least</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Overall device complexity</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Overall system performance impact</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Energy efficiency for both BS and UE</div><div class="ln" style="margin-left:44.0pt;text-indent:-22.0pt;"><span class="mk" style="width:22.0pt">●</span>Aim at a single common signals/channels design in idle mode and initial access for diverse device types, as well as meeting mobile broadband service requirements as high priority</div></div></div></div>
+<div class="nav-foot"><span></span><a href="index.html">↑ 返回首页</a><a href="chapter_evaluation_assumptions_for_6gr_air_interface.html">Evaluation assumptions for 6GR air interface →</a></div>
+
+</main>
+</div>
+<footer>数据来源：3GPP RAN1 chairman notes (inbox/Chair_notes, EOM 版) · 已保留原文表格与图片 · 生成日期 2026-12-11</footer>
+<script>
+/*HLFIX*/
+function clearHL(){
+  document.querySelectorAll('mark.hl').forEach(function(m){
+    var p=m.parentNode;
+    if(!p)return;
+    p.replaceChild(document.createTextNode(m.textContent),m);
+    p.normalize();
+  });
+}
+function applyHL(q){
+  if(!q)return;
+  document.querySelectorAll('.item').forEach(function(c){
+    if(c.style.display==='none')return;
+    var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,null,false);
+    var nodes=[],n;
+    while(n=w.nextNode()){if(n.nodeValue.toLowerCase().indexOf(q)>=0)nodes.push(n);}
+    nodes.forEach(function(t){
+      var text=t.nodeValue,low=text.toLowerCase(),frag=document.createDocumentFragment(),i=0,p;
+      while((p=low.indexOf(q,i))>=0){
+        if(p>i)frag.appendChild(document.createTextNode(text.slice(i,p)));
+        var mk=document.createElement('mark');mk.className='hl';mk.textContent=text.slice(p,p+q.length);
+        frag.appendChild(mk);i=p+q.length;
+      }
+      if(i<text.length)frag.appendChild(document.createTextNode(text.slice(i)));
+      if(t.parentNode)t.parentNode.replaceChild(frag,t);
+    });
+  });
+}
+function doFilter(){
+  var q=(document.getElementById('sbox').value||'').trim().toLowerCase();
+  clearHL();
+  var items=document.querySelectorAll('.item');
+  var shown=0;
+  items.forEach(function(c){
+    var hit=!q || (c.dataset.search||'').indexOf(q)>=0;
+    c.style.display=hit?'':'none';
+    if(hit)shown++;
+  });
+  document.querySelectorAll('.sec-block').forEach(function(b){
+    var vis=b.querySelectorAll('.item:not([style*="none"])');
+    b.style.display=(vis.length===0 && b.querySelectorAll('.item').length>0)?'none':'';
+  });
+  var st=document.getElementById('statline');
+  if(st){var tot=items.length;st.textContent='显示 '+shown+' / '+tot+' 条';}
+  var nr=document.getElementById('noresult');
+  if(nr) nr.style.display=(shown===0 && items.length>0)?'block':'none';
+  applyHL(q);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var sb=document.getElementById('sbox');
+  if(!sb)return;
+  var t;
+  sb.addEventListener('input',function(){clearTimeout(t);t=setTimeout(doFilter,120);});
+});
+</script>
+</body></html>
