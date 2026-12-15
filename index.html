@@ -188,5 +188,25 @@ document.addEventListener('DOMContentLoaded',function(){
   sb.addEventListener('input',function(){clearTimeout(t);t=setTimeout(doFilter,120);});
 });
 </script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var n=0;
+  function load(){
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js?r='+(++n);
+    document.body.appendChild(s);
+  }
+  load();
+  // 不蒜子接口偶发 502，3.5 秒后若数字仍未填充则重试一次
+  setTimeout(function(){
+    var v=document.getElementById('busuanzi_value_page_pv');
+    if(v && !v.textContent.trim()){
+      var old=document.querySelector('script[src*="busuanzi.pure.mini.js"]');
+      if(old && old.parentNode) old.parentNode.removeChild(old);
+      load();
+    }
+  },3500);
+})();
+</script>
 </body></html>
