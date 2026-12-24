@@ -19,9 +19,6 @@ a:hover{text-decoration:underline}
 .searchbox input{padding:6px 10px 6px 30px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;width:260px}
 .searchbox input::placeholder{color:#c7d2fe}
 .searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.7}
-/*FEEDBACK-LINK*/
-.feedback-link{background:#fff;color:#312e81;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.feedback-link:hover{background:#e0e7ff;color:#312e81;text-decoration:none}
 .layout{display:flex;min-height:calc(100vh - 52px)}
 .sidebar{width:268px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
 .sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
@@ -35,6 +32,9 @@ a:hover{text-decoration:underline}
 .hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
 .hero .contact b{color:#1e1b4b}
 .hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*FEEDBACK-LINK*/
+.hero .contact .contact-link{display:inline-block;margin-top:7px;background:#4f46e5;color:#fff;padding:5px 13px;border-radius:14px;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(79,70,229,.25)}
+.hero .contact .contact-link:hover{background:#4338ca;color:#fff;text-decoration:none}
 .hero .contact-act{margin-top:9px}
 .hero .suggest-btn{display:inline-block;background:#4f46e5;color:#fff;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(79,70,229,.25)}
 .hero .suggest-btn:hover{background:#4338ca;text-decoration:none;color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.35)}
@@ -108,7 +108,6 @@ mark.hl{background:#fde047;color:inherit;padding:0 1px;border-radius:2px;font-we
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input id="sbox" type="text" placeholder="搜索条目/表格关键词…">
   </div>
-  <a class="feedback-link" href="feedback.html">问题建议和留言</a>
 </div>
 <div class="layout">
 
@@ -117,7 +116,7 @@ mark.hl{background:#fde047;color:inherit;padding:0 1px;border-radius:2px;font-we
 <div class="pvbar"><span id="busuanzi_container_page_pv" class="pvbox">👁 本页面总访问量 <b id="busuanzi_value_page_pv"></b> 次</span></div>
 <div class="jumpbox"><a href="https://volcane726.github.io/ran4-6gr-agreements-new/" target="_blank" rel="noopener"><span class="arw">↗</span>跳转到 RAN4 总结</a></div>
 <div class="hero">
-  <div class="contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>问题和建议请联系 <b>huangcan</b></div>
+  <div class="contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>问题和建议请联系 <b>huangcan</b><br><a class="contact-link" href="feedback.html">问题建议和留言 →</a></div>
   <h1>Rel-20 Study of 6GR · 标准进展总结</h1>
   <p>整理 RAN1 #122–#127（含 b 次会）历次 chairman notes (EOM 版) 中 <i>Study of 6GR</i> 章节下的全部 <b>Agreement / Conclusion / Chairman Guidance / Working Assumption</b>，并完整保留原文中的<b>表格与图片</b>。</p>
   <div class="legend"><span class="badge" style="background:#00FF00;color:#0f172a">Agreement</span><span class="badge" style="color:#00B0F0;background:#d9f3fd">Conclusion</span><span class="badge" style="background:#e2e8f0;color:#334155">Chairman Guidance</span><span class="badge" style="background:#808000;color:#0f172a">Working Assumption</span><span style="font-size:12px;color:#64748b;margin-left:6px">徽章高亮色/字体色与原文一致 · 表格与图片已按原文保留</span></div>
