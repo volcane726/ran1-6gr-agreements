@@ -73,7 +73,7 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:#94a3b8;font-size
 <div class="hero">
   <h1>问题建议和留言</h1>
   <p>发现内容遗漏、表格或图片位置不对、文字有误，或对站点有任何建议，欢迎在这里留言。留言会提交到本项目的 GitHub Issues，公开可见，也可以直接回复讨论。</p>
-  <div class="notice"><b>提交方式说明：</b>本站部署在 GitHub Pages 上（纯静态页面），留言由 GitHub Issues 承载。点击「提交留言」后会在新标签页打开已填好内容的 GitHub 提交页，<b>登录 GitHub 账号并确认提交</b>即可；提交成功后刷新本页，留言就会出现下方记录中。若不便登录，也可直接联系 <b>huangcan</b>。</div>
+  <div class="notice"><b>提交方式说明：</b>本站部署在 GitHub Pages 上（纯静态页面），留言由 GitHub Issues 承载。点击「提交留言」后会在新标签页打开已填好内容的 GitHub 提交页；<b>如果尚未登录 GitHub，会先显示 GitHub 登录页，登录后自动返回已填好的表单</b>，确认提交即可。提交成功后回到本页点「刷新留言」即可看到。若不便登录，可用「复制内容」把留言复制下来，直接联系 <b>huangcan</b> 或稍后手动粘贴到 GitHub。</div>
 </div>
 
 <div class="panel">
@@ -103,6 +103,7 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:#94a3b8;font-size
   </div>
   <div class="actions">
     <button class="btn-primary" id="fbSubmit">提交留言</button>
+    <button class="btn-ghost" id="fbCopy" type="button">复制内容</button>
     <button class="btn-ghost" id="fbReset" type="button">清空</button>
     <span style="font-size:12px;color:#94a3b8">将在新标签页打开 GitHub 提交页</span>
   </div>
@@ -154,6 +155,28 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:#94a3b8;font-size
     if (!w){ msg('浏览器拦截了新标签页，请允许弹出窗口后重试，或直接点击下方「直接在 GitHub 上新建」。', 'err'); return; }
     msg('已在新标签页打开 GitHub 提交页，请登录后确认提交。提交完成后回到本页点「刷新留言」即可看到。', 'info');
   });
+
+  $('fbCopy').addEventListener('click', function(){
+    var type = $('fbType').value;
+    var who = $('fbWho').value.trim();
+    var title = $('fbTitle').value.trim();
+    var body = $('fbBody').value.trim();
+    if (!title && !body){ msg('请先填写留言内容再复制。', 'err'); return; }
+    var text = '类型：' + type + '\n标题：[' + type + '] ' + title
+      + '\n\n内容：\n' + body + (who ? '\n\n署名：' + who : '');
+    function done(){ msg('已复制留言内容，可粘贴给 huangcan 或稍后粘贴到 GitHub Issues。', 'ok'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else { legacyCopy(text, done); }
+  });
+  function legacyCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ msg('复制失败，请手动选中文本框内容复制。', 'err'); }
+    document.body.removeChild(ta);
+  }
 
   $('fbReset').addEventListener('click', function(){
     $('fbTitle').value = ''; $('fbBody').value = ''; $('fbWho').value = '';
