@@ -151,9 +151,9 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:#94a3b8;font-size
       + '&body=' + encodeURIComponent(issueBody)
       + '&labels=feedback';
     try { sessionStorage.setItem('feedback_draft', JSON.stringify({t:title,b:body,w:who,k:type})); } catch(e){}
-    var w = window.open(url, '_blank', 'noopener');
-    if (!w){ msg('浏览器拦截了新标签页，请允许弹出窗口后重试，或直接点击下方「直接在 GitHub 上新建」。', 'err'); return; }
-    msg('已在新标签页打开 GitHub 提交页，请登录后确认提交。提交完成后回到本页点「刷新留言」即可看到。', 'info');
+    // 带 noopener 时 window.open 按规范返回 null，不能据此判定被拦截。
+    window.open(url, '_blank', 'noopener');
+    msg('已在新标签页打开 GitHub 提交页（未登录会先显示 GitHub 登录页，登录后自动返回已填好的表单）。确认提交后回到本页点「刷新留言」即可看到；若页面未出现，请允许弹出窗口，或点击下方「直接在 GitHub 上新建」。', 'info');
   });
 
   $('fbCopy').addEventListener('click', function(){
