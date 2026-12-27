@@ -283,7 +283,7 @@ function applyHL(q){
     if(c.style.display==='none')return;
     var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,null,false);
     var nodes=[],n;
-    while(n=w.nextNode()){if(n.nodeValue.toLowerCase().indexOf(q)>=0)nodes.push(n);}
+    while(n=w.nextNode()){if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('math'))continue;if(n.nodeValue.toLowerCase().indexOf(q)>=0)nodes.push(n);}
     nodes.forEach(function(t){
       var text=t.nodeValue,low=text.toLowerCase(),frag=document.createDocumentFragment(),i=0,p;
       while((p=low.indexOf(q,i))>=0){
